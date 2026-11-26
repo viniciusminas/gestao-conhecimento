@@ -1,0 +1,12 @@
+T28 - ajuste contra erros 503 repetidos do Gemini
+
+1. Faça backup do seu arquivo camada_semantica.py atual.
+2. Copie a versão deste pacote para C:\Users\vinic\Desktop\T28\camada_semantica.py.
+3. NÃO substitua inteligencia.py, function.py, schema.yaml ou secrets.toml.
+4. Reinicie/recarregue a página Streamlit e tente Gerar SQL com Gemini.
+
+A função tenta primeiro gemini-3.5-flash-lite, depois gemini-3.8-flash.
+Cada modelo tem no máximo duas tentativas no caso de erro 503; erros de cota
+ou autenticação não são mascarados. Isso não garante resposta se a API
+do Google estiver indisponível. Não há cobrança na sua conta por instalar este arquivo.
+Não publique suas chaves de API ou o arquivo secrets.toml.

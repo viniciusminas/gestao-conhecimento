@@ -1,0 +1,48 @@
+name: dw_europa
+fonte: Supabase PostgreSQL via load_base() do projeto T28
+objetivo: Consultas analíticas de vendas por perguntas em linguagem natural
+colunas:
+  data:
+    descricao: Data da venda (YYYY-MM-DD)
+  ano:
+    descricao: Ano da venda derivado da data
+  mes:
+    descricao: Número do mês da venda derivado da data
+  dia:
+    descricao: Dia do mês da venda derivado da data
+  segmento:
+    descricao: Segmento do cliente (ex. Consumer, Corporate, Home Office)
+  modal:
+    descricao: Modalidade de envio ou transporte
+  cidade:
+    descricao: Cidade relacionada à venda
+  estado:
+    descricao: Estado ou unidade territorial
+  pais:
+    descricao: País da venda
+  regiao:
+    descricao: Região de vendas
+  sigla:
+    descricao: Sigla geográfica
+  categoria:
+    descricao: Categoria do produto
+  subcategoria:
+    descricao: Subcategoria do produto
+  venda:
+    descricao: Valor de venda da transação
+  quantidade:
+    descricao: Quantidade de unidades vendidas
+  lucro:
+    descricao: Lucro atribuído à transação
+  latitude:
+    descricao: Latitude geográfica
+  longitude:
+    descricao: Longitude geográfica
+regras:
+  - Faturamento, receita e vendas totais significam SUM(venda).
+  - Lucro total significa SUM(lucro).
+  - Unidades vendidas significam SUM(quantidade).
+  - Ticket médio de transação significa SUM(venda)/COUNT(*) quando aplicável.
+  - Ao comparar dimensões use GROUP BY e ordene o resultado pelo indicador correspondente.
+  - Para evolução mensal de vendas use strftime('%Y-%m', data) no SQLite.
+  - O resultado vem de uma cópia em memória de dw_europa já carregada do Supabase.

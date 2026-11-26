@@ -1,0 +1,26 @@
+
+# Credenciais
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Ambiente Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Configurações locais
+.idea/
+.pytest_cache/
+.streamlit/cache/
+
+# Arquivos locais de dados e bancos
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
+
+# Arquivos temporários
+*.log
